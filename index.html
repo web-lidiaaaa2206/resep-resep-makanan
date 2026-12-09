@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RasaDunia — Katalog Masakan Nusantara &amp; Dunia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            spice: {
+              50: '#fff8f1',
+              100: '#feecdc',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-spice-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-spice-500 to-amber-600 text-white flex items-center justify-center font-serif font-bold text-xl shadow-sm group-hover:scale-105 transition-transform">
+          R
+        </span>
+        <div>
+          <span class="font-serif font-bold text-xl tracking-tight text-stone-900">Rasa<span class="text-spice-600">Dunia</span></span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-spice-100 text-spice-700">Nusantara &amp; Global</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="#katalog" class="hover:text-spice-600 transition-colors">Jelajahi Resep</a>
+        <a href="#rekomendasi" class="hover:text-spice-600 transition-colors">Menu Unggulan</a>
+        <a href="#tentang" class="hover:text-spice-600 transition-colors">Tentang Proyek</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnAddRecipe" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full bg-spice-600 text-white hover:bg-spice-700 shadow-sm transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+          <span>Tambah Resep</span>
+        </button>
+        <button id="btnSavedToggle" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-full border border-stone-200 bg-white hover:bg-stone-100 text-stone-700 transition-colors">
+          <svg class="w-4 h-4 text-rose-500 fill-rose-500" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="hidden sm:inline">Favorit</span>
+          <span id="savedCount" class="px-1.5 py-0.2 text-xs rounded-full bg-stone-100 text-stone-800">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-spice-50 via-amber-50/40 to-stone-50 pt-10 pb-14 border-b border-stone-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-spice-200/80 shadow-xs text-xs font-semibold text-spice-700 mb-5">
+          <span>🇮🇩</span> Kekayaan Rempah Nusantara &bull; Kuliner Mancanegara <span>🌍</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+          Jelajahi Cita Rasa <span class="text-spice-600 italic">Indonesia</span> &amp; <span class="text-amber-600 italic">Seluruh Dunia</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
+          Kumpulan resep autentik lintas benua—mulai dari Rendang Padang, Ramen Jepang, hingga Paella Spanyol. Kamu juga dapat menambah, mengubah foto, dan mengelola koleksi resepmu sendiri.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="mt-7 max-w-xl mx-auto relative">
+          <div class="relative flex items-center">
+            <svg class="w-5 h-5 text-stone-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari masakan, negara asal, atau bahan (misal: Rendang, Ramen, Daging)..."
+              class="w-full pl-12 pr-24 py-3.5 rounded-2xl bg-white border border-stone-300/90 shadow-sm text-sm sm:text-base text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-spice-500 focus:border-spice-500 transition-all"
+            />
+            <button id="clearSearch" class="hidden absolute right-3 text-xs font-semibold text-stone-500 hover:text-stone-800 px-2.5 py-1 rounded-lg bg-stone-100">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-7 flex flex-wrap justify-center gap-6 sm:gap-10 text-sm text-stone-600">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-spice-500"></span>
+            <span><strong id="statTotal" class="text-stone-900">12</strong> Resep Autentik</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span><strong id="statRegionCount" class="text-stone-900">5</strong> Kawasan Dunia</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Kelola Resep &amp; Foto Mandiri</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Filter & Sort Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <!-- Region Tabs -->
+      <div id="regionFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-region="Semua" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-stone-900 text-white shadow-xs shrink-0 transition-all">
+          Semua Wilayah
+        </button>
+        <button data-region="Indonesia" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:border-spice-400 shrink-0 transition-all">
+          🇮🇩 Indonesia
+        </button>
+        <button data-region="Asia" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:border-spice-400 shrink-0 transition-all">
+          🍜 Asia
+        </button>
+        <button data-region="Eropa" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:border-spice-400 shrink-0 transition-all">
+          🍝 Eropa
+        </button>
+        <button data-region="Timur Tengah" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:border-spice-400 shrink-0 transition-all">
+          🥙 Timur Tengah
+        </button>
+        <button data-region="Amerika" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-200 hover:border-spice-400 shrink-0 transition-all">
+          🌮 Amerika
+        </button>
+      </div>
+
+      <!-- Difficulty / Sort -->
+      <div class="flex items-center gap-2.5 self-start md:self-auto">
+        <label for="difficultyFilter" class="text-xs font-semibold uppercase tracking-wider text-stone-500">Tingkat:</label>
+        <select id="difficultyFilter" class="text-sm bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none focus:ring-2 focus:ring-spice-500">
+          <option value="Semua">Semua Tingkat</option>
+          <option value="Mudah">Mudah</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Menantang">Menantang</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Filter Info -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <p id="resultSummary" class="text-sm text-stone-600">Menampilkan semua masakan</p>
+      <div class="flex items-center gap-3">
+        <button id="resetAllFilters" class="hidden text-sm font-semibold text-spice-600 hover:text-spice-700 underline">
+          Tampilkan Semua
+        </button>
+      </div>
+    </div>
+
+    <!-- Recipe Grid -->
+    <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200/80">
+      <div class="text-4xl mb-3">🍽️</div>
+      <h3 class="font-serif text-xl font-bold text-stone-900">Masakan tidak ditemukan</h3>
+      <p class="text-sm text-stone-500 mt-1 max-w-md mx-auto">Coba ubah kata kunci pencarian, pilih wilayah lain, atau tambahkan resep baru milikmu sendiri.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+        <button id="emptyResetBtn" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 text-sm font-semibold hover:bg-stone-200 transition-colors">
+          Reset Pencarian
+        </button>
+        <button id="emptyAddBtn" class="px-5 py-2.5 rounded-xl bg-spice-600 text-white text-sm font-semibold hover:bg-spice-700 transition-colors">
+          + Tambah Resep Baru
+        </button>
+      </div>
+    </div>
+
+    <!-- Featured Culinary Spotlight -->
+    <section id="rekomendasi" class="mt-16 bg-stone-900 text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-spice-500/20 text-spice-300 border border-spice-500/30 text-xs font-semibold uppercase tracking-wider mb-3">
+            Warisan Kuliner Dunia
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+            Rendang Daging Sapi: Permata Kuliner Minangkabau
+          </h2>
+          <p class="mt-3 text-stone-300 text-sm sm:text-base leading-relaxed">
+            Dimasak perlahan selama berjam-jam dengan santan kelapa dan belasan rempah pilihan hingga bumbu meresap sempurna dan mengering kecokelatan. Diakui secara internasional sebagai salah satu hidangan terlezat di dunia.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="openRecipeModal(1)" class="px-5 py-2.5 rounded-xl bg-spice-600 hover:bg-spice-500 text-white text-sm font-semibold transition-colors">
+              Lihat Resep Lengkap
+            </button>
+            <button onclick="filterByRegion('Indonesia')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors">
+              Jelajahi Kuliner Indonesia
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="aspect-4/3 rounded-2xl overflow-hidden border border-white/15 shadow-xl relative group">
+            <img id="spotlightImg" src="https://images.unsplash.com/photo-1620700773742-953096387687?auto=format&fit=crop&w=900&q=80" alt="Rendang Daging Sapi" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="tentang" class="mt-16 bg-white border-t border-stone-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+      <div>
+        <span class="font-serif font-bold text-stone-900 text-base">Rasa<span class="text-spice-600">Dunia</span></span>
+        <span class="mx-2">&bull;</span>
+        <span>Katalog Web Kuliner Nusantara &amp; Mancanegara</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="btnResetDefaultData" class="text-xs font-medium text-stone-500 hover:text-rose-600 underline transition-colors">
+          Kembalikan Data Awal
+        </button>
+        <span class="text-xs px-2.5 py-1 rounded-md bg-stone-100 text-stone-600 font-mono">HTML &bull; Tailwind CSS &bull; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Resep -->
+  <div id="recipeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 animate-fadeIn">
+      <div class="relative h-60 sm:h-72 bg-stone-200 group">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button id="closeModal" aria-label="Tutup" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-md font-bold transition-transform hover:scale-105">
+          &times;
+        </button>
+        <div class="absolute top-4 left-4 flex items-center gap-2">
+          <button id="modalQuickPhotoBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-900/80 hover:bg-stone-900 text-white text-xs font-semibold backdrop-blur-xs shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Ganti Foto
+          </button>
+          <button id="modalEditBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-stone-800 text-xs font-semibold shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            Edit Resep
+          </button>
+        </div>
+        <div class="absolute bottom-4 left-4 flex flex-wrap gap-2">
+          <span id="modalOrigin" class="px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-semibold backdrop-blur-xs"></span>
+          <span id="modalRegion" class="px-3 py-1 rounded-full bg-spice-600 text-white text-xs font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900"></h2>
+            <p id="modalDesc" class="mt-2 text-sm sm:text-base text-stone-600 leading-relaxed"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="modalFavBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-200 text-sm font-semibold hover:bg-stone-50 transition-colors">
+              <span id="modalFavIcon">🤍</span>
+              <span id="modalFavText">Simpan</span>
+            </button>
+            <button id="modalDeleteBtn" title="Hapus Resep" class="inline-flex items-center justify-center p-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Meta Info -->
+        <div class="grid grid-cols-3 gap-3 my-6 p-4 rounded-2xl bg-stone-50 border border-stone-200/70 text-center">
+          <div>
+            <span class="block text-xs text-stone-500">Waktu Masak</span>
+            <strong id="modalTime" class="text-sm sm:text-base text-stone-900"></strong>
+          </div>
+          <div class="border-x border-stone-200">
+            <span class="block text-xs text-stone-500">Kesulitan</span>
+            <strong id="modalDiff" class="text-sm sm:text-base text-stone-900"></strong>
+          </div>
+          <div>
+            <span class="block text-xs text-stone-500">Kalori / Porsi</span>
+            <strong id="modalCal" class="text-sm sm:text-base text-stone-900"></strong>
+          </div>
+        </div>
+
+        <!-- Ingredients & Steps -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-stone-900 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-spice-500"></span> Bahan Utama
+            </h3>
+            <ul id="modalIngredients" class="space-y-2 text-sm text-stone-700"></ul>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-stone-900 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Cara Membuat
+            </h3>
+            <ol id="modalSteps" class="space-y-2.5 text-sm text-stone-700 list-decimal list-inside"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Resep -->
+  <div id="formModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 animate-fadeIn">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-xs px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h2 id="formModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Tambah Resep Baru</h2>
+          <p class="text-xs text-stone-500">Lengkapi detail masakan beserta foto pilihanmu</p>
+        </div>
+        <button id="closeFormModal" type="button" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center font-bold">
+          &times;
+        </button>
+      </div>
+
+      <form id="recipeForm" class="p-6 space-y-5">
+        <input type="hidden" id="recipeIdInput" />
+
+        <!-- Bagian Pengaturan Gambar -->
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-bold text-stone-800">Foto Hidangan</label>
+            <button type="button" id="btnRandomPhoto" class="text-xs font-semibold text-spice-600 hover:text-spice-700 inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Acak Foto Kuliner
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-5 aspect-4/3 rounded-xl overflow-hidden bg-stone-200 border border-stone-300 relative">
+              <img id="formImagePreview" src="https://images.unsplash.com/photo-1620700773742-953096387687?auto=format&fit=crop&w=800&q=80" alt="Pratinjau Foto" class="w-full h-full object-cover" />
+            </div>
+            <div class="sm:col-span-7 space-y-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Unggah dari Perangkat (JPG/PNG/WebP)</label>
+                <input type="file" id="imageFileInput" accept="image/*" class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-spice-100 file:text-spice-700 hover:file:bg-spice-200 cursor-pointer" />
+              </div>
+              <div>
+                <label for="imageUrlInput" class="block text-xs font-semibold text-stone-600 mb-1">Atau Tempel Tautan URL Gambar</label>
+                <input type="url" id="imageUrlInput" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-spice-500" />
+              </div>
+              <p class="text-[11px] text-stone-400">Kamu juga dapat mengganti foto kapan saja melalui tombol kamera di kartu resep.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nama & Negara -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="titleInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Nama Masakan *</label>
+            <input type="text" id="titleInput" required placeholder="Contoh: Soto Betawi" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500" />
+          </div>
+          <div>
+            <label for="originInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Asal Daerah / Negara *</label>
+            <input type="text" id="originInput" required placeholder="Contoh: Jakarta, Indonesia" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500" />
+          </div>
+        </div>
+
+        <!-- Wilayah, Kesulitan, Waktu, Kalori -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label for="regionInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Kawasan *</label>
+            <select id="regionInput" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-spice-500">
+              <option value="Indonesia">Indonesia</option>
+              <option value="Asia">Asia</option>
+              <option value="Eropa">Eropa</option>
+              <option value="Timur Tengah">Timur Tengah</option>
+              <option value="Amerika">Amerika</option>
+            </select>
+          </div>
+          <div>
+            <label for="difficultyInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Kesulitan</label>
+            <select id="difficultyInput" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-spice-500">
+              <option value="Mudah">Mudah</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Menantang">Menantang</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Waktu Masak</label>
+            <input type="text" id="timeInput" placeholder="45 Menit" value="45 Menit" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500" />
+          </div>
+          <div>
+            <label for="caloriesInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Kalori</label>
+            <input type="text" id="caloriesInput" placeholder="450 kkal" value="450 kkal" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500" />
+          </div>
+        </div>
+
+        <!-- Deskripsi -->
+        <div>
+          <label for="descInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Deskripsi Singkat *</label>
+          <textarea id="descInput" rows="2" required placeholder="Ceritakan cita rasa khas dan keunikan hidangan ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500"></textarea>
+        </div>
+
+        <!-- Bahan & Langkah -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ingredientsInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Bahan Utama * <span class="font-normal lowercase text-stone-400">(1 per baris)</span></label>
+            <textarea id="ingredientsInput" rows="4" required placeholder="500 gr daging sapi&#10;500 ml santan kental&#10;3 lembar daun jeruk" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500"></textarea>
+          </div>
+          <div>
+            <label for="stepsInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Langkah Memasak * <span class="font-normal lowercase text-stone-400">(1 per baris)</span></label>
+            <textarea id="stepsInput" rows="4" required placeholder="Tumis bumbu halus hingga harum.&#10;Masukkan daging dan santan.&#10;Masak hingga empuk dan matang." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-spice-500"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-stone-200">
+          <button type="button" id="cancelFormBtn" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-stone-700 hover:bg-stone-50">
+            Batal
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-spice-600 hover:bg-spice-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            Simpan Resep
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ganti Gambar Cepat -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 animate-fadeIn space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-stone-900">Ganti Foto Masakan</h3>
+          <p id="photoModalSubtitle" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button id="closePhotoModal" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center font-bold">&times;</button>
+      </div>
+
+      <div class="aspect-4/3 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200">
+        <img id="quickPhotoPreview" src="" alt="Pratinjau" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Pilih Foto dari Galeri / Komputer</label>
+          <input type="file" id="quickPhotoFile" accept="image/*" class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-spice-100 file:text-spice-700 hover:file:bg-spice-200 cursor-pointer" />
+        </div>
+        <div>
+          <label for="quickPhotoUrl" class="block text-xs font-semibold text-stone-700 mb-1">Atau Masukkan URL Foto</label>
+          <input type="url" id="quickPhotoUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-spice-500" />
+        </div>
+        <div>
+          <span class="block text-xs font-semibold text-stone-700 mb-1.5">Pilihan Foto Cepat:</span>
+          <div id="presetThumbs" class="grid grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2 border-t border-stone-200">
+        <button id="cancelPhotoBtn" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-stone-50">Batal</button>
+        <button id="saveQuickPhotoBtn" class="px-5 py-2 rounded-xl bg-spice-600 hover:bg-spice-700 text-white text-xs font-semibold">Terapkan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus / Reset -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 animate-fadeIn">
+      <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <h3 id="confirmTitle" class="font-serif text-lg font-bold text-stone-900">Hapus Resep?</h3>
+      <p id="confirmMessage" class="text-sm text-stone-600 mt-1">Tindakan ini akan menghapus resep dari daftar katalog.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-stone-700 hover:bg-stone-50">Batal</button>
+        <button id="confirmProceedBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-stone-900 text-white text-sm font-medium shadow-xl">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Berhasil disimpan</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
